@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Vanshika</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: lavender;
+        color: black;
+        text-align: center;
+        overflow-x: hidden;
+        position: relative;
+    }
+    header {
+        padding: 20px;
+        position: relative;
+        z-index: 1;
+    }
+    h1 {
+        font-size: 2.5rem;
+        margin-bottom: 20px;
+        animation: bounce 1.5s infinite;
+    }
+    .cake {
+        width: 400px;
+        max-width: 90%;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        animation: flicker 0.3s infinite;
+    }
+    button {
+        margin-top: 20px;
+        padding: 12px 25px;
+        font-size: 1rem;
+        color: white;
+        background-color: #ff4e78;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #ff2d5a;
+    }
+    section {
+        padding: 50px 20px;
+        font-size: 1.3rem;
+        line-height: 1.6;
+        display: none;
+        animation: fadeIn 1.5s forwards;
+        z-index: 1;
+        position: relative;
+        color: black;
+    }
+    @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+    @keyframes bounce { 0%,100% {transform: translateY(0);} 50% {transform: translateY(-10px);} }
+    @keyframes flicker { 0% {opacity: 1;} 50% {opacity: 0.85;} 100% {opacity: 1;} }
+
+    /* Floating hearts */
+    .heart {
+        position: absolute;
+        background-color: rgba(255, 105, 180, 0.8);
+        transform: rotate(45deg);
+        animation: floatHearts 8s linear infinite, fadeHeart 4s ease-in-out infinite;
+        top: -10%;
+    }
+    .heart::before,
+    .heart::after {
+        content: "";
+        position: absolute;
+        background-color: rgba(255, 105, 180, 0.8);
+        border-radius: 50%;
+    }
+    .heart::before { top: -50%; left: 0; }
+    .heart::after { left: 50%; top: 0; }
+    @keyframes floatHearts { 0% {transform: translateY(0) rotate(45deg);} 100% {transform: translateY(110vh) rotate(45deg);} }
+    @keyframes fadeHeart { 0%,100% {opacity: 0;} 50% {opacity: 1;} }
+
+    /* Confetti */
+    #confetti-canvas {
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        pointer-events: none;
+        z-index: 9999;
+    }
+
+    /* Custom Modal */
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        left: 0; top: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.6);
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+    }
+    .modal-content {
+        background: white;
+        padding: 30px;
+        border-radius: 20px;
+        max-width: 90%;
+        text-align: center;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+    }
+    .modal-content h2 {
+        color: #ff4e78;
+        font-size: 1.8rem;
+    }
+    .close-btn {
+        margin-top: 15px;
+        padding: 10px 20px;
+        background: #ff4e78;
+        color: white;
+        border: none;
+        border-radius: 20px;
+        cursor: pointer;
+    }
+    .close-btn:hover { background: #ff2d5a; }
+</style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<!-- Floating hearts -->
+<div class="heart" style="width:20px; height:20px; left:10%; animation-delay:0s;"></div>
+<div class="heart" style="width:25px; height:25px; left:30%; animation-delay:2s;"></div>
+<div class="heart" style="width:15px; height:15px; left:50%; animation-delay:4s;"></div>
+<div class="heart" style="width:30px; height:30px; left:70%; animation-delay:1s;"></div>
+<div class="heart" style="width:22px; height:22px; left:90%; animation-delay:3s;"></div>
+
+<header>
+    <h1>Happy Birthday, Vanshika! 🎂</h1>
+    <img id="cake" class="cake" src="https://i.imgur.com/BgK0XwB.png" alt="Cake with Candles">
+    <br>
+    <button onclick="blowCandles()">🎁 Press here to blow candles</button>
+</header>
+
+<section id="message">
+    <p>
+        My dearest Vanshika,<br><br>
+        You are the most beautiful part of my life — my reason to smile, my constant motivation, and my safe place.  
+        On your special day, I just want you to know how deeply I love you.  
+        May your day be as bright and amazing as you are.  
+        Here’s to many more birthdays together. ❤️
+    </p>
+    <button onclick="moreSurprise()">💌 Click here for more surprise cutie</button>
+</section>
+
+<!-- Birthday Popup -->
+<div id="birthdayModal" class="modal">
+    <div class="modal-content">
+        <h2>🎉 Happy Birthday Vanshika! 🎉</h2>
+        <p>Make a wish, my love! 💖</p>
+        <button class="close-btn" onclick="closeModal('birthdayModal')">Close</button>
+    </div>
+</div>
+
+<!-- More Surprise Popup -->
+<div id="surpriseModal" class="modal">
+    <div class="modal-content">
+        <h2>💌 From Me to You 💌</h2>
+        <p>You are the most beautiful gift I have got on your birthday, well I don't know how to tell you how beautiful you are my love. Stay blessed, happiest birthday Vanshika. I love you my sweetheart, hope you always smile and stay happy my love. Enjoy your day ❤️</p>
+        <button class="close-btn" onclick="closeModal('surpriseModal')">Close</button>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+function blowCandles() {
+    let cake = document.getElementById("cake");
+    cake.src = "https://i.imgur.com/xKcGL5A.png";
+    cake.style.animation = "none";
+    showModal('birthdayModal');
+    document.getElementById("message").style.display = "block";
+    startConfetti();
+}
+
+function moreSurprise() {
+    showModal('surpriseModal');
+}
+
+function showModal(id) {
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+function startConfetti() {
+    const duration = 5 * 1000;
+    const end = Date.now() + duration;
+    (function frame() {
+        confetti({
+            particleCount: 5,
+            startVelocity: 30,
+            spread: 360,
+            ticks: 60,
+            origin: { x: Math.random(), y: Math.random() - 0.2 }
+        });
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+    }());
+}
+</script>
+
+</body>
+</html>
